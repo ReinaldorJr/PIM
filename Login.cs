@@ -1,3 +1,4 @@
+using System;
 using folhaDePagamento.services;
 using MySql.Data;
 using MySql.Data.MySqlClient;
@@ -47,7 +48,7 @@ namespace FolhaPagamento
             try
             {
                 //Criando conex�o com o BD
-                string strConexao = "server=127.0.0.1;uid=root;pwd=0000;database=folhadepagamento";
+                string strConexao = Environment.GetEnvironmentVariable("PIM_DB_CONNECTION") ?? "server=127.0.0.1;uid=root;database=folhadepagamento";
                 MySqlConnection conexao = new MySqlConnection(strConexao);
                 conexao.Open();
                 var comand = conexao.CreateCommand();

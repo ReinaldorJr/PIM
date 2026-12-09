@@ -132,7 +132,7 @@ namespace FolhaPagamento
 
         private void button5_Click(object sender, EventArgs e)
         {
-            string strConexao = "server=127.0.0.1;uid=root;pwd=0000;database=folhadepagamento";
+            string strConexao = Environment.GetEnvironmentVariable("PIM_DB_CONNECTION") ?? "server=127.0.0.1;uid=root;database=folhadepagamento";
             MySqlConnection conexao = new MySqlConnection(strConexao);
             conexao.Open();
 
