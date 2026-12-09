@@ -14,7 +14,10 @@ namespace folhaDePagamento.services
         {
             try
             {
-                string strConexao = "server=127.0.0.1;uid=root;pwd=0000;database=folhadepagamento";
+                // Defina a variável de ambiente PIM_DB_CONNECTION com a string de conexão, por exemplo:
+                // server=127.0.0.1;uid=SEU_USUARIO;pwd=SUA_SENHA;database=folhadepagamento
+                string strConexao = Environment.GetEnvironmentVariable("PIM_DB_CONNECTION")
+                    ?? "server=127.0.0.1;uid=root;database=folhadepagamento";
                 MySqlConnection conexao = new MySqlConnection(strConexao);
                 conexao.Open();
 

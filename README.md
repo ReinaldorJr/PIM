@@ -20,7 +20,7 @@ Aplicação desktop em **C# (Windows Forms)** com banco **MySQL**, desenvolvida 
 
 1. Instale o .NET 6 SDK e um servidor MySQL.
 2. Crie o banco `folhadepagamento`.
-3. Ajuste a string de conexão em `Classes/DB.cs` com o seu usuário e senha.
+3. Defina a variável de ambiente `PIM_DB_CONNECTION` com a sua string de conexão, por exemplo `server=127.0.0.1;uid=SEU_USUARIO;pwd=SUA_SENHA;database=folhadepagamento`.
 4. Abra `FolhaPagamento.sln` no Visual Studio e execute (F5).
 
 ## Estrutura
